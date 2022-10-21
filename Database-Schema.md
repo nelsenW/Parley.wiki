@@ -44,7 +44,7 @@
 | `updated_at`      | datetime  | not null                       |
 | `icon`            | text      |                                |
 
-+ `user_id` references `users`  
++ `owner_id` references `users`  
 + `belongs_to owner`
 + `has_many channels`
 + `has_many members`
@@ -58,6 +58,8 @@
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
++ `user_id` references `users`  
++ `server_id` references `servers`  
 + index on `server_id, unique: true`
 + index on `user_id, unique: true`
 + `belongs_to users`
@@ -74,6 +76,7 @@
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
++ `server_id` references `servers`  
 + index on `name`
 + index on `server_id, unique: true`
 + `belongs_to servers`
@@ -89,6 +92,8 @@
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
++ `user_id` references `users`
++ `messagable_id` is a polymorphic association   
 + index on `text`
 + index on `user_id`
 + index on `messagable_id`
@@ -101,10 +106,12 @@
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
 | `name`            | text      | not null, indexed              |
+| `color`           | text      | not null                       |
 | `server_id`       | integer   | not null, indexed, foreign key |                
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
++ `server_id` references `servers`  
 + index on `server_id`
 + index on `name, unique: true`
 + `belongs_to servers`
@@ -119,6 +126,8 @@
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
++ `role_id` references `roles`  
++ `member_id` references `members`  
 + index on `[:role_id, :member_id], unique: true`
 + `belongs_to member`
 + `belongs_to role`
