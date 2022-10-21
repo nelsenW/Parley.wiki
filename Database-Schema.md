@@ -16,6 +16,9 @@
 + index on `username, unique: true`
 + index on `email, unique: true`
 + index on `session_token, unique: true`
++ `has_many friends` 
++ `has_many servers`
++ `has_many server_memberships`
   
 ## `friends`
 | column name          | data type | details                        |
@@ -42,7 +45,9 @@
 | `icon`            | text      |                                |
 
 + `user_id` references `users`  
-+ `belongs_to user`
++ `belongs_to owner`
++ `has_many channels`
++ `has_many members`
 
 ## `members`
 | column name       | data type | details                        |
@@ -55,6 +60,9 @@
 
 + index on `server_id, unique: true`
 + index on `user_id, unique: true`
++ `belongs_to users`
++ `belongs_to servers`
++ `has-many roles`
 
 ## `channels`
 | column name       | data type | details                        |
@@ -68,6 +76,7 @@
 
 + index on `name`
 + index on `server_id, unique: true`
++ `belongs_to servers`
 
 ## `messages`
 | column name       | data type | details                        |
@@ -84,6 +93,8 @@
 + index on `user_id`
 + index on `messagable_id`
 + index on `messagable_type`
++ `belongs_to users`
++ `belongs_to messagable`
 
 ## `roles`
 | column name       | data type | details                        |
@@ -96,6 +107,8 @@
 
 + index on `server_id`
 + index on `name, unique: true`
++ `belongs_to servers`
++ `has_many members_with_role`
 
 ## `member_roles`
 | column name          | data type | details                        |
@@ -107,3 +120,5 @@
 | `updated_at`         | datetime  | not null                       |
 
 + index on `[:role_id, :member_id], unique: true`
++ `belongs_to member`
++ `belongs_to role`
