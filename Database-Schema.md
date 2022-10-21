@@ -36,9 +36,74 @@
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
 | `name`            | text      | not null, indexed              |
+| `owner_id`        | integer   | not null, indexed, foreign key |             
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
+| `icon`            | text      |                                |
+
++ `user_id` references `users`  
++ `belongs_to user`
+
+## `members`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `server_id`       | integer   | not null, indexed, foreign key |
 | `user_id`         | integer   | not null, indexed, foreign key |             
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
-+ `user_id` references `users`  
-+ `belongs_to user`
++ index on `server_id, unique: true`
++ index on `user_id, unique: true`
+
+## `channels`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `name`            | text      | not null, indexed              |
+| `server_id`       | integer   | not null, indexed, foreign key |
+| `type`            | text      | not null                       |             
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
+
++ index on `name`
++ index on `server_id, unique: true`
+
+## `messages`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `text`            | text      | not null, indexed              |
+| `user_id`         | integer   | not null, indexed, foreign key |
+| `messagable_id`   | integer   | not null, indexed, foreign key | 
+| `messagable_type` | text      | not null, indexed, foreign key |                    
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
+
++ index on `text`
++ index on `user_id`
++ index on `messagable_id`
++ index on `messagable_type`
+
+## `roles`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `name`            | text      | not null, indexed              |
+| `server_id`       | integer   | not null, indexed, foreign key |                
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
+
++ index on `server_id`
++ index on `name, unique: true`
+
+## `member_roles`
+| column name          | data type | details                        |
+|:---------------------|:---------:|:-------------------------------|
+| `id`                 | integer   | not null, primary key          |
+| `role_id`            | integer   | not null, indexed, foreign key |
+| `member_id`          | integer   | not null, indexed, foreign key |
+| `created_at`         | datetime  | not null                       |
+| `updated_at`         | datetime  | not null                       |
+
++ index on `[:role_id, :member_id], unique: true`
