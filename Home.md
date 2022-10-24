@@ -4,7 +4,7 @@ Welcome to the Parley wiki!
 
 [Parley Hosting]() (not available yet)
 
-+ [MVP List](mvp-list)
++ [Feature List](feature-list)
 + [Database Schema](database-schema)
 + [Sample State](sample-state)
 + [Frontend Routes](frontend-routes-and-components)
