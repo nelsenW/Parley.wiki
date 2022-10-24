@@ -1,4 +1,4 @@
-#  MVP List
+#  Feature List
 
 Parley, a Discord clone, is a text and video communication app that allows users to join servers based on common interest and send text snippets and pictures as communication.
 
